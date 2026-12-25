@@ -1,8 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Shell from './components/Shell';
+import Analysis from './screens/Analysis';
 import Dashboard from './screens/Dashboard';
 import Homepage from './screens/Homepage';
 import Placeholder from './screens/Placeholder';
+import Recommendations from './screens/Recommendations';
 import { AppStateProvider } from './state/appState';
 import './styles.css';
 
@@ -14,11 +16,8 @@ function App() {
           <Routes>
             <Route path="/" element={<Homepage />} />
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/analysis" element={<Placeholder title="Analysis" hero="Waste table by group" />} />
-            <Route
-              path="/recommendations"
-              element={<Placeholder title="Recommendations" hero="Candidate cost comparison" />}
-            />
+            <Route path="/analysis" element={<Analysis />} />
+            <Route path="/recommendations" element={<Recommendations />} />
             <Route path="/timeline" element={<Placeholder title="Decision timeline" hero="Steps for one group" />} />
             <Route
               path="/activity"

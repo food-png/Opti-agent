@@ -16,15 +16,19 @@ import {
   type ReactNode,
 } from 'react';
 import type { Currency } from '../lib/money';
+import { resetApproval } from '../lib/plan';
 import { loadData, type LoadedData, type ModelInfoFile, type Results } from '../data/results';
 
 export type DataSource = 'none' | 'sample';
 export type PlanChoice = 'ok' | 'warn';
+export type ApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 const CURRENCY_KEY = 'optiagent.currency';
 const SOURCE_KEY = 'optiagent.source';
 const BUDGET_KEY = 'optiagent.budget_usd';
 const PLAN_KEY = 'optiagent.plan_choice';
+const TICKED_KEY = 'optiagent.ticked';
+const APPROVAL_KEY = 'optiagent.approval';
 
 const memory = new Map<string, string>();
 
@@ -56,6 +60,39 @@ function storedNumber(key: string): number | null {
   return Number.isFinite(value) ? value : null;
 }
 
+interface ApprovalRecord {
+  status: ApprovalStatus;
+  decidedAt: string | null;
+}
+
+const PENDING_RECORD: ApprovalRecord = { status: 'PENDING', decidedAt: null };
+
+function storedTicks(): string[] {
+  const raw = readSession(TICKED_KEY);
+  if (raw === null) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function storedApproval(): ApprovalRecord {
+  const raw = readSession(APPROVAL_KEY);
+  if (raw === null) return PENDING_RECORD;
+  try {
+    const parsed = JSON.parse(raw) as Partial<ApprovalRecord>;
+    const status = parsed.status;
+    if (status === 'APPROVED' || status === 'REJECTED') {
+      return { status, decidedAt: typeof parsed.decidedAt === 'string' ? parsed.decidedAt : null };
+    }
+  } catch {
+    // Unreadable value: start again from PENDING.
+  }
+  return PENDING_RECORD;
+}
+
 export interface AppStateValue {
   currency: Currency;
   setCurrency: (currency: Currency) => void;
@@ -65,6 +102,15 @@ export interface AppStateValue {
   setBudgetUsd: (usd: number | null) => void;
   planChoice: PlanChoice;
   setPlanChoice: (choice: PlanChoice) => void;
+  /** Ticked WARN groups (HA-2). Off by default. */
+  tickedIds: string[];
+  /** HA-3: a tick change sends a decided approval back to PENDING. */
+  toggleTick: (groupId: string) => void;
+  /** HA-1: stays PENDING until Approve or Reject. Only a record in this browser. */
+  approvalStatus: ApprovalStatus;
+  approvalDecidedAt: string | null;
+  approve: () => void;
+  reject: () => void;
   results: Results | null;
   modelInfo: ModelInfoFile | null;
   resultsMissing: boolean;
@@ -85,6 +131,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [planChoice, setPlanChoiceState] = useState<PlanChoice>(() =>
     readSession(PLAN_KEY) === 'warn' ? 'warn' : 'ok',
   );
+  const [tickedIds, setTickedState] = useState<string[]>(() => storedTicks());
+  const [approval, setApprovalState] = useState<ApprovalRecord>(() => storedApproval());
   const [data, setData] = useState<LoadedData | null>(null);
 
   useEffect(() => {
@@ -102,19 +150,43 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       writeSession(CURRENCY_KEY, next);
       setCurrencyState(next);
     };
+    const saveApproval = (next: ApprovalRecord) => {
+      writeSession(APPROVAL_KEY, next.status === 'PENDING' ? null : JSON.stringify(next));
+      setApprovalState(next);
+    };
+    const saveTicks = (next: string[]) => {
+      writeSession(TICKED_KEY, next.length === 0 ? null : JSON.stringify(next));
+      setTickedState(next);
+    };
     const setSource = (next: DataSource) => {
+      if (next !== source) {
+        // HA-6: a new file or new data starts again from PENDING with no ticks.
+        saveTicks(resetApproval().ticked_high_risk);
+        saveApproval(PENDING_RECORD);
+      }
       writeSession(SOURCE_KEY, next);
       setSourceState(next);
     };
     const setBudgetUsd = (next: number | null) => {
       const usable = next !== null && Number.isFinite(next) ? next : null;
       writeSession(BUDGET_KEY, usable === null ? null : String(usable));
+      // HA-6: a new budget sends a decided approval back to PENDING.
+      if (usable !== budgetUsd && approval.status !== 'PENDING') saveApproval(PENDING_RECORD);
       setBudgetState(usable);
     };
     const setPlanChoice = (next: PlanChoice) => {
       writeSession(PLAN_KEY, next);
       setPlanChoiceState(next);
     };
+    const toggleTick = (groupId: string) => {
+      const next = tickedIds.includes(groupId)
+        ? tickedIds.filter((id) => id !== groupId)
+        : [...tickedIds, groupId];
+      saveTicks(next);
+      if (approval.status !== 'PENDING') saveApproval(PENDING_RECORD);
+    };
+    const decide = (status: ApprovalStatus) =>
+      saveApproval({ status, decidedAt: new Date().toISOString() });
     return {
       currency,
       setCurrency,
@@ -124,13 +196,19 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setBudgetUsd,
       planChoice,
       setPlanChoice,
+      tickedIds,
+      toggleTick,
+      approvalStatus: approval.status,
+      approvalDecidedAt: approval.decidedAt,
+      approve: () => decide('APPROVED'),
+      reject: () => decide('REJECTED'),
       results: data?.results ?? null,
       modelInfo: data?.modelInfo ?? null,
       resultsMissing: data?.resultsMissing ?? false,
       modelInfoMissing: data?.modelInfoMissing ?? false,
       loading: data === null,
     };
-  }, [currency, source, budgetUsd, planChoice, data]);
+  }, [currency, source, budgetUsd, planChoice, tickedIds, approval, data]);
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
 }
