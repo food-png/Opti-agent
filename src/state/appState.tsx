@@ -111,6 +111,8 @@ export interface AppStateValue {
   approvalDecidedAt: string | null;
   approve: () => void;
   reject: () => void;
+  /** HA-6: a new file clears the ticks and sends the approval back to PENDING. */
+  clearDecision: () => void;
   results: Results | null;
   modelInfo: ModelInfoFile | null;
   resultsMissing: boolean;
@@ -185,6 +187,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       saveTicks(next);
       if (approval.status !== 'PENDING') saveApproval(PENDING_RECORD);
     };
+    const clearDecision = () => {
+      if (tickedIds.length > 0) saveTicks([]);
+      if (approval.status !== 'PENDING') saveApproval(PENDING_RECORD);
+    };
     const decide = (status: ApprovalStatus) =>
       saveApproval({ status, decidedAt: new Date().toISOString() });
     return {
@@ -202,6 +208,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       approvalDecidedAt: approval.decidedAt,
       approve: () => decide('APPROVED'),
       reject: () => decide('REJECTED'),
+      clearDecision,
       results: data?.results ?? null,
       modelInfo: data?.modelInfo ?? null,
       resultsMissing: data?.resultsMissing ?? false,

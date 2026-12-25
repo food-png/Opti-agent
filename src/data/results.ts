@@ -56,6 +56,11 @@ export interface AgentEvent {
   rule_ids?: string[];
 }
 
+export interface CallSummary {
+  calls?: number;
+  cache_hits?: number;
+}
+
 export interface ApprovalRecord {
   status?: string;
   ticked_high_risk?: string[];
@@ -69,6 +74,7 @@ export interface Results {
   approval?: ApprovalRecord;
   task_stats?: TaskStats;
   advisor?: Advisor;
+  call_summary?: CallSummary;
   events?: AgentEvent[];
 }
 

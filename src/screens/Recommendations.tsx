@@ -31,7 +31,7 @@ function modelTier(modelInfo: ModelInfoFile | null, modelId: string): string {
 }
 
 /** Numbers behind a Guard decision, taken from results.json and model_info.json. */
-function numbersText(candidate: Candidate, group: Group, modelInfo: ModelInfoFile | null): string[] {
+export function numbersText(candidate: Candidate, group: Group, modelInfo: ModelInfoFile | null): string[] {
   const lines: string[] = [];
   const rules = candidate.rule_ids ?? [];
   if (rules.includes('GR-L1')) {

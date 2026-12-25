@@ -1,0 +1,48 @@
+/* Own CSV section, query estimator and directions confirm box (Homepage). */
+
+.own-card { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+
+.guard-banner {
+  padding: 10px 12px;
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  background: var(--orange-bg);
+  color: var(--orange);
+  font-weight: 650;
+}
+
+.confirm-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+}
+.confirm-list { margin: 0; padding-left: 18px; }
+.confirm-actions { display: flex; align-items: center; gap: 12px; }
+.ignored-note { color: var(--orange); font-size: 13px; font-weight: 600; }
+
+.map-form { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.map-pair { display: flex; align-items: flex-end; gap: 12px; }
+.map-field { display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
+
+.text-input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fcfdff;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.reason-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+
+.own-totals { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.own-budget { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; }
+
+.query-box { display: flex; flex-direction: column; gap: 12px; }
+.query-fields { display: flex; flex-wrap: wrap; gap: 16px; }

@@ -1,18 +1,11 @@
-OptiAgent O4 patch (by Claude, 2026-12-24)
-Copy into the repo root D:\Optiagent (same folders). It adds 8 files and replaces 3:
-
-NEW
-  src/lib/labels.ts
-  src/lib/approval.ts
-  src/components/DecisionBadge.tsx
-  src/screens/Analysis.tsx
-  src/screens/Recommendations.tsx
-  src/screens/screens-o4.css
-  tests/lib/labels.test.ts
-  tests/lib/approval.test.ts
-REPLACED (full files)
-  src/state/appState.tsx   (adds ticks + approval state)
-  src/App.tsx              (2 routes now use the real screens)
-  docs/STATUS.md           (O4 = DONE, rules for Claude files)
-
-Then run: npm test   (expect 7 files, 67 tests)   and   npm run build
+OptiAgent O6 patch (by Claude). Copy into the repo root D:\Optiagent.
+NEW (10 files)
+  src/lib/ownFile.ts  src/lib/directions.ts  src/lib/queryUi.ts
+  src/components/DirectionsConfirm.tsx  src/components/OwnFileSection.tsx  src/components/QueryEstimator.tsx
+  src/screens/screens-o6.css
+  tests/lib/ownFile.test.ts  tests/lib/directions.test.ts  tests/lib/queryUi.test.ts
+REPLACED (2 files, full files)
+  src/screens/Homepage.tsx   (own CSV, directions confirm step, query estimator)
+  src/state/appState.tsx     (adds clearDecision, on top of the O4 version)
+Does NOT touch docs/STATUS.md: add the 2 lines from the chat yourself.
+Then run: npm test   (expect 10 files, 100 tests)   and   npm run build
