@@ -7,7 +7,7 @@
   "days": 30,
   "analyzer_source": "RULES, no LLM call",
   "period": "month",
-  "generated_at": "2026-12-25T09:26:16+00:00",
+  "generated_at": "2026-12-26T03:39:41+00:00",
   "rows_rejected": 0,
   "current_cost_label": "ACTUAL",
   "reject_reasons": {},
@@ -458,11 +458,11 @@
   "decided_at": null
  },
  "advisor": {
-  "text": "SYNTHETIC data: 800 rows over 30 days. Current cost is 22.42 USD per month (ACTUAL). ESTIMATED cost after only the OK changes: 14.43 to 14.49 USD per month. If you also tick the WARN changes: 2.73 to 3.50 USD, but these need your human check. VETO: groq/openai/gpt-oss-20b on email_classification__premium, rule GR-L1 (one request is bigger than the tokens-per-minute limit). 39 of 120 rows do not fit. VETO: groq/openai/gpt-oss-20b on invoice_data_extraction__premium, rule GR-F1 (a needed feature is missing or UNKNOWN). VETO: gpt-6-luna on contract_summarization__premium, rule GR-R1 (see the rule in the Guard list). WARN on invoice_data_extraction__premium: gpt-6-luna, rule GR-R1. WARN on contract_summarization__premium: gpt-6.3-astra-batch, rule GR-B1. Answer quality is NOT TESTED. The plan is PENDING: nothing changes until you approve it in the browser.",
-  "source": "TEMPLATE"
+  "text": "The analysis covers 800 rows over a month. Current spending is 22.4211\u202fUSD. The data used is SYNTHETIC, the cost numbers are ESTIMATED, and the answer quality is NOT TESTED. Several groups were checked: email classification (cost 6.9091\u202fUSD) was blocked by rule GR-L1 because the model needed 11220 tokens but the window allows 131072; invoice extraction (cost 9.7991\u202fUSD) raised a WARN due to rule GR-F1 and GR-R1, with token need 2351 and high\u2011risk flag; contract summarization (cost 4.0545\u202fUSD) triggered rule GR-B1 and GR-R1 because 7481 tokens exceed the 1050000 window. The plan is PENDING human approval in the browser.",
+  "source": "LLM"
  },
  "call_summary": {
-  "calls": 0,
+  "calls": 1,
   "cache_hits": 0
  },
  "events": [
@@ -726,7 +726,7 @@
    "group_id": null,
    "decision": null,
    "rule_ids": [],
-   "text": "Summary written by TEMPLATE."
+   "text": "Summary written by LLM."
   }
  ]
 }

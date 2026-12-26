@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "real_calls": 1,
+  "advisor_calls": 1
+ },
+ "entries": {
+  "9275f13fd9d5dd2fa2ab7d05ac377350": {
+   "text": "The analysis covers 800 rows over a month. Current spending is 22.4211\u202fUSD. The data used is SYNTHETIC, the cost numbers are ESTIMATED, and the answer quality is NOT TESTED. Several groups were checked: email classification (cost 6.9091\u202fUSD) was blocked by rule GR-L1 because the model needed 11220 tokens but the window allows 131072; invoice extraction (cost 9.7991\u202fUSD) raised a WARN due to rule GR-F1 and GR-R1, with token need 2351 and high\u2011risk flag; contract summarization (cost 4.0545\u202fUSD) triggered rule GR-B1 and GR-R1 because 7481 tokens exceed the 1050000 window. The plan is PENDING human approval in the browser.",
+   "agent": "advisor",
+   "group_id": "all",
+   "in": 1190,
+   "out": 1325
+  }
+ }
+}
