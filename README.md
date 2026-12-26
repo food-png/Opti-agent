@@ -32,6 +32,7 @@ CSV + typed directions
 - **No model touches the cost math or the Guard.** Both are plain code, so a VETO always comes from a rule, never from a guess.
 - The LLM is used only in the Analyzer (unclear groups, reading typed directions) and the Advisor, capped at about 30 cached calls, all logged in `call_log.csv`.
 - Text inside logs or prompts is treated as data. Instructions hidden in it are ignored.
+- The Advisor note in the demo was written by an LLM (Groq) in one run on 2026-12-26. Answers are cached, so a re-run makes zero new calls. To run live, copy engine/.env.example to engine/.env and add your own key.
 
 ## The 6 screens (desktop)
 Homepage, Dashboard (spend vs possible saving, budget box), Analysis (waste table with Guard badge), Recommendations (candidate costs, WARN tick boxes, Approve / Reject), Decision timeline, Agent activity (shows the real VETO).
