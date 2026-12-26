@@ -1,0 +1,732 @@
+{
+ "meta": {
+  "data_label": "SYNTHETIC",
+  "model_info_label": "OFFICIAL SOURCES, checked 2026-12-21",
+  "currency": "USD",
+  "rows_used": 800,
+  "days": 30,
+  "analyzer_source": "RULES, no LLM call",
+  "period": "month",
+  "generated_at": "2026-12-25T09:26:16+00:00",
+  "rows_rejected": 0,
+  "current_cost_label": "ACTUAL",
+  "reject_reasons": {},
+  "notes": []
+ },
+ "groups": [
+  {
+   "group_id": "email_classification__premium",
+   "n": 120,
+   "high_risk": false,
+   "confidence": "High",
+   "current_usd": 6.9091,
+   "recommended_model_id": "gpt-6-luna",
+   "candidates": [
+    {
+     "model_id": "gpt-6-luna",
+     "cost_low": 0.0864,
+     "cost_high": 0.0963,
+     "decision": "OK",
+     "rule_ids": [],
+     "need_tokens": 11220,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "groq/openai/gpt-oss-20b",
+     "cost_low": 0.1426,
+     "cost_high": 0.1591,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-L1",
+      "GR-U2"
+     ],
+     "need_tokens": 11220,
+     "window_tokens": 131072,
+     "rows_not_fit": 39
+    },
+    {
+     "model_id": "gpt-6.1-terra",
+     "cost_low": 0.8636,
+     "cost_high": 0.9632,
+     "decision": "OK",
+     "rule_ids": [],
+     "need_tokens": 11220,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.2-sol",
+     "cost_low": 1.7273,
+     "cost_high": 1.9264,
+     "decision": "OK",
+     "rule_ids": [],
+     "need_tokens": 11220,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.3-astra-batch",
+     "cost_low": 3.4546,
+     "cost_high": 3.8528,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-B1"
+     ],
+     "need_tokens": 11220,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    }
+   ],
+   "status": "OK",
+   "flags": [],
+   "cost_unknown_models": []
+  },
+  {
+   "group_id": "invoice_data_extraction__premium",
+   "n": 440,
+   "high_risk": true,
+   "confidence": "High",
+   "current_usd": 9.7991,
+   "recommended_model_id": "gpt-6-luna",
+   "candidates": [
+    {
+     "model_id": "gpt-6-luna",
+     "cost_low": 0.1225,
+     "cost_high": 0.1444,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-R1"
+     ],
+     "need_tokens": 2351,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "groq/openai/gpt-oss-20b",
+     "cost_low": 0.1414,
+     "cost_high": 0.172,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-F1",
+      "GR-U2",
+      "GR-R1"
+     ],
+     "need_tokens": 2351,
+     "window_tokens": 131072,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.1-terra",
+     "cost_low": 1.2249,
+     "cost_high": 1.4442,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-F1",
+      "GR-R1"
+     ],
+     "need_tokens": 2351,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.2-sol",
+     "cost_low": 2.4498,
+     "cost_high": 2.8884,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-F1",
+      "GR-R1"
+     ],
+     "need_tokens": 2351,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.3-astra-batch",
+     "cost_low": 4.8996,
+     "cost_high": 5.7767,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-F1",
+      "GR-B1",
+      "GR-R1"
+     ],
+     "need_tokens": 2351,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    }
+   ],
+   "status": "OK",
+   "flags": [
+    "NEEDS_HUMAN_APPROVAL"
+   ],
+   "cost_unknown_models": []
+  },
+  {
+   "group_id": "customer_support_reply__premium",
+   "n": 60,
+   "high_risk": false,
+   "confidence": "High",
+   "current_usd": 0.8988,
+   "recommended_model_id": "gpt-6.1-terra",
+   "candidates": [
+    {
+     "model_id": "gpt-6-luna",
+     "cost_low": 0.0112,
+     "cost_high": 0.0124,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-T1"
+     ],
+     "need_tokens": 1423,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "groq/openai/gpt-oss-20b",
+     "cost_low": 0.013,
+     "cost_high": 0.0155,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-U2",
+      "GR-T1"
+     ],
+     "need_tokens": 1493,
+     "window_tokens": 131072,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.1-terra",
+     "cost_low": 0.1123,
+     "cost_high": 0.1236,
+     "decision": "OK",
+     "rule_ids": [],
+     "need_tokens": 1423,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.2-sol",
+     "cost_low": 0.2247,
+     "cost_high": 0.2816,
+     "decision": "OK",
+     "rule_ids": [],
+     "need_tokens": 1493,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.3-astra-batch",
+     "cost_low": 0.4494,
+     "cost_high": 0.5632,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-B1"
+     ],
+     "need_tokens": 1493,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    }
+   ],
+   "status": "OK",
+   "flags": [],
+   "cost_unknown_models": []
+  },
+  {
+   "group_id": "customer_support_reply__mid",
+   "n": 60,
+   "high_risk": false,
+   "confidence": "High",
+   "current_usd": 0.2252,
+   "recommended_model_id": "gpt-6.1-terra",
+   "candidates": [
+    {
+     "model_id": "gpt-6-luna",
+     "cost_low": 0.0113,
+     "cost_high": 0.0124,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-T1"
+     ],
+     "need_tokens": 1429,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "groq/openai/gpt-oss-20b",
+     "cost_low": 0.013,
+     "cost_high": 0.0155,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-U2",
+      "GR-T1"
+     ],
+     "need_tokens": 1498,
+     "window_tokens": 131072,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.1-terra",
+     "cost_low": 0.1126,
+     "cost_high": 0.1238,
+     "decision": "OK",
+     "rule_ids": [],
+     "need_tokens": 1429,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    }
+   ],
+   "status": "OK",
+   "flags": [],
+   "cost_unknown_models": []
+  },
+  {
+   "group_id": "code_generation__mid",
+   "n": 60,
+   "high_risk": false,
+   "confidence": "High",
+   "current_usd": 0.5344,
+   "recommended_model_id": "gpt-6.1-terra",
+   "candidates": [
+    {
+     "model_id": "gpt-6-luna",
+     "cost_low": 0.0267,
+     "cost_high": 0.0294,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-T1"
+     ],
+     "need_tokens": 3569,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "groq/openai/gpt-oss-20b",
+     "cost_low": 0.0313,
+     "cost_high": 0.0458,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-U2",
+      "GR-T1"
+     ],
+     "need_tokens": 4259,
+     "window_tokens": 131072,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.1-terra",
+     "cost_low": 0.2672,
+     "cost_high": 0.2939,
+     "decision": "OK",
+     "rule_ids": [],
+     "need_tokens": 3569,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    }
+   ],
+   "status": "OK",
+   "flags": [],
+   "cost_unknown_models": []
+  },
+  {
+   "group_id": "contract_summarization__premium",
+   "n": 60,
+   "high_risk": true,
+   "confidence": "High",
+   "current_usd": 4.0545,
+   "recommended_model_id": "gpt-6.3-astra-batch",
+   "candidates": [
+    {
+     "model_id": "gpt-6-luna",
+     "cost_low": 0.0507,
+     "cost_high": 0.0557,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-R1",
+      "GR-R2"
+     ],
+     "need_tokens": 7481,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "groq/openai/gpt-oss-20b",
+     "cost_low": 0.0643,
+     "cost_high": 0.0795,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-U2",
+      "GR-R1",
+      "GR-R2"
+     ],
+     "need_tokens": 7971,
+     "window_tokens": 131072,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.1-terra",
+     "cost_low": 0.5068,
+     "cost_high": 0.5575,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-R1",
+      "GR-R2"
+     ],
+     "need_tokens": 7481,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.2-sol",
+     "cost_low": 1.0136,
+     "cost_high": 1.361,
+     "decision": "VETO",
+     "rule_ids": [
+      "GR-R1",
+      "GR-R2"
+     ],
+     "need_tokens": 7971,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    },
+    {
+     "model_id": "gpt-6.3-astra-batch",
+     "cost_low": 2.0273,
+     "cost_high": 2.722,
+     "decision": "WARN",
+     "rule_ids": [
+      "GR-B1",
+      "GR-R1"
+     ],
+     "need_tokens": 7971,
+     "window_tokens": 1050000,
+     "rows_not_fit": 0
+    }
+   ],
+   "status": "OK",
+   "flags": [
+    "NEEDS_HUMAN_APPROVAL"
+   ],
+   "cost_unknown_models": []
+  }
+ ],
+ "plan": {
+  "current": 22.4211,
+  "low": 14.4322,
+  "high": 14.4913,
+  "if_all_ticked_low": 2.7283,
+  "if_all_ticked_high": 3.504,
+  "budget_usd": null,
+  "quota_level": "Budget not given",
+  "decision": null
+ },
+ "task_stats": {
+  "label": "SYNTHETIC",
+  "rule": "nearest rank, all tiers",
+  "tasks": {
+   "email_classification": {
+    "n": 120,
+    "output_p50": 70,
+    "output_p95": 95
+   },
+   "invoice_data_extraction": {
+    "n": 440,
+    "output_p50": 308,
+    "output_p95": 408
+   },
+   "customer_support_reply": {
+    "n": 120,
+    "output_p50": 213,
+    "output_p95": 272
+   },
+   "code_generation": {
+    "n": 60,
+    "output_p50": 464,
+    "output_p95": 653
+   },
+   "contract_summarization": {
+    "n": 60,
+    "output_p50": 751,
+    "output_p95": 953
+   }
+  }
+ },
+ "approval": {
+  "status": "PENDING",
+  "ticked_high_risk": [],
+  "decided_at": null
+ },
+ "advisor": {
+  "text": "SYNTHETIC data: 800 rows over 30 days. Current cost is 22.42 USD per month (ACTUAL). ESTIMATED cost after only the OK changes: 14.43 to 14.49 USD per month. If you also tick the WARN changes: 2.73 to 3.50 USD, but these need your human check. VETO: groq/openai/gpt-oss-20b on email_classification__premium, rule GR-L1 (one request is bigger than the tokens-per-minute limit). 39 of 120 rows do not fit. VETO: groq/openai/gpt-oss-20b on invoice_data_extraction__premium, rule GR-F1 (a needed feature is missing or UNKNOWN). VETO: gpt-6-luna on contract_summarization__premium, rule GR-R1 (see the rule in the Guard list). WARN on invoice_data_extraction__premium: gpt-6-luna, rule GR-R1. WARN on contract_summarization__premium: gpt-6.3-astra-batch, rule GR-B1. Answer quality is NOT TESTED. The plan is PENDING: nothing changes until you approve it in the browser.",
+  "source": "TEMPLATE"
+ },
+ "call_summary": {
+  "calls": 0,
+  "cache_hits": 0
+ },
+ "events": [
+  {
+   "step": "analyzer",
+   "agent": "analyzer",
+   "group_id": "email_classification__premium",
+   "decision": null,
+   "rule_ids": [],
+   "text": "120 rows, confidence High (rules, no LLM call)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "email_classification__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-L1",
+    "GR-U2"
+   ],
+   "text": "groq/openai/gpt-oss-20b: VETO (GR-L1, GR-U2). 39 of 120 rows do not fit."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "email_classification__premium",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-B1"
+   ],
+   "text": "gpt-6.3-astra-batch: WARN (GR-B1)."
+  },
+  {
+   "step": "analyzer",
+   "agent": "analyzer",
+   "group_id": "invoice_data_extraction__premium",
+   "decision": null,
+   "rule_ids": [],
+   "text": "440 rows, confidence High (rules, no LLM call)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "invoice_data_extraction__premium",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-R1"
+   ],
+   "text": "gpt-6-luna: WARN (GR-R1)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "invoice_data_extraction__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-F1",
+    "GR-U2",
+    "GR-R1"
+   ],
+   "text": "groq/openai/gpt-oss-20b: VETO (GR-F1, GR-U2, GR-R1)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "invoice_data_extraction__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-F1",
+    "GR-R1"
+   ],
+   "text": "gpt-6.1-terra: VETO (GR-F1, GR-R1)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "invoice_data_extraction__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-F1",
+    "GR-R1"
+   ],
+   "text": "gpt-6.2-sol: VETO (GR-F1, GR-R1)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "invoice_data_extraction__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-F1",
+    "GR-B1",
+    "GR-R1"
+   ],
+   "text": "gpt-6.3-astra-batch: VETO (GR-F1, GR-B1, GR-R1)."
+  },
+  {
+   "step": "analyzer",
+   "agent": "analyzer",
+   "group_id": "customer_support_reply__premium",
+   "decision": null,
+   "rule_ids": [],
+   "text": "60 rows, confidence High (rules, no LLM call)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "customer_support_reply__premium",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-T1"
+   ],
+   "text": "gpt-6-luna: WARN (GR-T1)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "customer_support_reply__premium",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-U2",
+    "GR-T1"
+   ],
+   "text": "groq/openai/gpt-oss-20b: WARN (GR-U2, GR-T1)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "customer_support_reply__premium",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-B1"
+   ],
+   "text": "gpt-6.3-astra-batch: WARN (GR-B1)."
+  },
+  {
+   "step": "analyzer",
+   "agent": "analyzer",
+   "group_id": "customer_support_reply__mid",
+   "decision": null,
+   "rule_ids": [],
+   "text": "60 rows, confidence High (rules, no LLM call)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "customer_support_reply__mid",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-T1"
+   ],
+   "text": "gpt-6-luna: WARN (GR-T1)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "customer_support_reply__mid",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-U2",
+    "GR-T1"
+   ],
+   "text": "groq/openai/gpt-oss-20b: WARN (GR-U2, GR-T1)."
+  },
+  {
+   "step": "analyzer",
+   "agent": "analyzer",
+   "group_id": "code_generation__mid",
+   "decision": null,
+   "rule_ids": [],
+   "text": "60 rows, confidence High (rules, no LLM call)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "code_generation__mid",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-T1"
+   ],
+   "text": "gpt-6-luna: WARN (GR-T1)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "code_generation__mid",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-U2",
+    "GR-T1"
+   ],
+   "text": "groq/openai/gpt-oss-20b: WARN (GR-U2, GR-T1)."
+  },
+  {
+   "step": "analyzer",
+   "agent": "analyzer",
+   "group_id": "contract_summarization__premium",
+   "decision": null,
+   "rule_ids": [],
+   "text": "60 rows, confidence High (rules, no LLM call)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "contract_summarization__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-R1",
+    "GR-R2"
+   ],
+   "text": "gpt-6-luna: VETO (GR-R1, GR-R2)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "contract_summarization__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-U2",
+    "GR-R1",
+    "GR-R2"
+   ],
+   "text": "groq/openai/gpt-oss-20b: VETO (GR-U2, GR-R1, GR-R2)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "contract_summarization__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-R1",
+    "GR-R2"
+   ],
+   "text": "gpt-6.1-terra: VETO (GR-R1, GR-R2)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "contract_summarization__premium",
+   "decision": "VETO",
+   "rule_ids": [
+    "GR-R1",
+    "GR-R2"
+   ],
+   "text": "gpt-6.2-sol: VETO (GR-R1, GR-R2)."
+  },
+  {
+   "step": "guard",
+   "agent": "guard",
+   "group_id": "contract_summarization__premium",
+   "decision": "WARN",
+   "rule_ids": [
+    "GR-B1",
+    "GR-R1"
+   ],
+   "text": "gpt-6.3-astra-batch: WARN (GR-B1, GR-R1)."
+  },
+  {
+   "step": "advisor",
+   "agent": "advisor",
+   "group_id": null,
+   "decision": null,
+   "rule_ids": [],
+   "text": "Summary written by TEMPLATE."
+  }
+ ]
+}

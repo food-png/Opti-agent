@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Shell from './components/Shell';
 import Activity from './screens/Activity';
 import Analysis from './screens/Analysis';
@@ -12,7 +12,7 @@ import './styles.css';
 function App() {
   return (
     <AppStateProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Shell>
           <Routes>
             <Route path="/" element={<Homepage />} />
@@ -24,7 +24,7 @@ function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Shell>
-      </BrowserRouter>
+      </HashRouter>
     </AppStateProvider>
   );
 }

@@ -111,8 +111,8 @@ export interface LoadedData {
   modelInfoMissing: boolean;
 }
 
-const RESULTS_URL = '/data/results.json';
-const MODEL_INFO_URL = '/data/model_info.json';
+const RESULTS_URL = `${import.meta.env.BASE_URL}data/results.json`;
+const MODEL_INFO_URL = `${import.meta.env.BASE_URL}data/model_info.json`;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

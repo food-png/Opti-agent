@@ -171,7 +171,7 @@ export default function Homepage() {
           <button type="button" className="button button-primary" onClick={startSample}>
             Try sample data
           </button>
-          <a className="text-link" href="/data/optiagent_sample.csv" download>
+          <a className="text-link" href={`${import.meta.env.BASE_URL}data/optiagent_sample.csv`} download>
             Download sample CSV
           </a>
         </div>

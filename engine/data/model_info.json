@@ -1,0 +1,323 @@
+{
+ "fx": {
+  "usd_inr": {
+   "value": 92.3532,
+   "source_url": "https://www.nseindia.in/report-detail/rbi-reference-rate-statistics",
+   "checked_date": "2026-12-21"
+  },
+  "rate_date": "2026-12-21",
+  "publisher": "FBIL reference rate shown by NSE"
+ },
+ "notes": [
+  "gpt-6-luna and gpt-6.1-terra: reasoning false assumes reasoning effort 'none'",
+  "Groq 8K TPM read as the free plan; confirm on your Groq limits page"
+ ],
+ "models": [
+  {
+   "model_id": "gpt-6-luna",
+   "tier": "small",
+   "tier_is": "our choice",
+   "batch": false,
+   "price_in": {
+    "value": 0.1,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_out": {
+    "value": 0.5,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_cached_in": {
+    "value": 0.01,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "context_window": {
+    "value": 1050000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "max_output": {
+    "value": 128000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "reasoning": {
+    "value": false,
+    "source_url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_date": "2026-12-21"
+   },
+   "json_mode": {
+    "value": true,
+    "source_url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_date": "2026-12-21"
+   },
+   "tool_calling": {
+    "value": true,
+    "source_url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_date": "2026-12-21"
+   },
+   "provider_limit_tpm": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   }
+  },
+  {
+   "model_id": "groq/openai/gpt-oss-20b",
+   "tier": "small",
+   "tier_is": "our choice",
+   "batch": false,
+   "price_in": {
+    "value": 0.17,
+    "source_url": "https://console.groq.com/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "price_out": {
+    "value": 0.36,
+    "source_url": "https://console.groq.com/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "price_cached_in": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "context_window": {
+    "value": 131072,
+    "source_url": "https://console.groq.com/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "max_output": {
+    "value": 65536,
+    "source_url": "https://console.groq.com/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "reasoning": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "json_mode": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "tool_calling": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "provider_limit_tpm": {
+    "value": 8000,
+    "source_url": "https://console.groq.com/docs/rate-limits",
+    "checked_date": "2026-12-21"
+   }
+  },
+  {
+   "model_id": "gpt-6.1-terra",
+   "tier": "mid",
+   "tier_is": "our choice",
+   "batch": false,
+   "price_in": {
+    "value": 1.0,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_out": {
+    "value": 5.0,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_cached_in": {
+    "value": 0.05,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "context_window": {
+    "value": 1050000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "max_output": {
+    "value": 128000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "reasoning": {
+    "value": false,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "json_mode": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "tool_calling": {
+    "value": true,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "provider_limit_tpm": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   }
+  },
+  {
+   "model_id": "gpt-6.2-sol",
+   "tier": "mid",
+   "tier_is": "our choice",
+   "batch": false,
+   "price_in": {
+    "value": 2.0,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_out": {
+    "value": 10.0,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_cached_in": {
+    "value": 0.1,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "context_window": {
+    "value": 1050000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "max_output": {
+    "value": 128000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "reasoning": {
+    "value": true,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "json_mode": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "tool_calling": {
+    "value": true,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "provider_limit_tpm": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   }
+  },
+  {
+   "model_id": "gpt-6.3-astra",
+   "tier": "premium",
+   "tier_is": "our choice",
+   "batch": false,
+   "price_in": {
+    "value": 8.0,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_out": {
+    "value": 40.0,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_cached_in": {
+    "value": 0.4,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "context_window": {
+    "value": 1050000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "max_output": {
+    "value": 128000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "reasoning": {
+    "value": true,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "json_mode": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "tool_calling": {
+    "value": true,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "provider_limit_tpm": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   }
+  },
+  {
+   "model_id": "gpt-6.3-astra-batch",
+   "tier": "premium",
+   "tier_is": "our choice",
+   "batch": true,
+   "price_in": {
+    "value": 4.0,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_out": {
+    "value": 20.0,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "price_cached_in": {
+    "value": 0.2,
+    "source_url": "https://developers.openai.com/api/docs/pricing",
+    "checked_date": "2026-12-21"
+   },
+   "context_window": {
+    "value": 1050000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "max_output": {
+    "value": 128000,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "reasoning": {
+    "value": true,
+    "source_url": "https://developers.openai.com/api/docs/models",
+    "checked_date": "2026-12-21"
+   },
+   "json_mode": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "tool_calling": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   },
+   "provider_limit_tpm": {
+    "value": "UNKNOWN",
+    "source_url": null,
+    "checked_date": null
+   }
+  }
+ ]
+}

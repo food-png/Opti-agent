@@ -1,0 +1,2 @@
+timestamp,call_id,agent,group_id,model_id,cache_hit,input_tokens,output_tokens,latency_sec,status,error
+2026-12-25T09:26:16+00:00,c001,advisor,all,none,na,0,0,0,FALLBACK,offline_cache_miss
